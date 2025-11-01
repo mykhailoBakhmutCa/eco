@@ -7,14 +7,14 @@ class ThirdPartyXmlGenerator
 {
     public function generateXmlString(array $keys, array $values): string
     {
-        $xml = '<?xml version="1.0" encoding="UTF-8"?><products>\n';
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL . '<products>' . PHP_EOL;
 
         foreach ($values as $row) {
-            $xml .= ' <product>\n';
+            $xml .= ' <product>' . PHP_EOL;
             foreach ($keys as $i => $key) {
-                $xml .= '    <' . $key . '>' . htmlspecialchars((string)$row[$i]) . '</' . $key . '>\n';
+                $xml .= '    <' . $key . '>' . htmlspecialchars((string)$row[$i]) . '</' . $key . '>' . PHP_EOL;
             }
-            $xml .= '</product>\n';
+            $xml .= '</product>' . PHP_EOL;
         }
         $xml .= '</products>';
 
